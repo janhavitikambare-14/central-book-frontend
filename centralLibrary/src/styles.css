@@ -1,1 +1,320 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* =====================================
+   CENTRAL DIGI BOOK BANK
+   GLOBAL STYLES
+   Theme: Maroon + Gold + White
+===================================== */
+
+/* ---------- CSS VARIABLES ---------- */
+
+:root {
+  --primary: #5B1521;
+  --primary-dark: #3E0D17;
+  --primary-light: #7A2635;
+
+  --secondary: #D5A000;
+  --secondary-light: #F2D477;
+
+  --background: #F8F5F5;
+  --surface: #FFFFFF;
+
+  --text-primary: #252525;
+  --text-secondary: #6B6465;
+
+  --border: #E8DDE0;
+  --success: #198754;
+  --danger: #DC3545;
+  --warning: #E6A700;
+  --info: #0D6EFD;
+
+  --shadow:
+    0 4px 15px rgba(91, 21, 33, 0.08);
+
+  --shadow-hover:
+    0 8px 25px rgba(91, 21, 33, 0.15);
+
+  --radius: 10px;
+  --transition: all 0.3s ease;
+}
+
+
+/* ---------- GLOBAL RESET ---------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* ---------- HEADINGS ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+
+/* ---------- LINKS ---------- */
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+
+/* ---------- BUTTONS ---------- */
+
+button,
+.btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-light);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+}
+
+
+/* ---------- INPUT FIELDS ---------- */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91, 21, 33, 0.10);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+
+/* ---------- CARDS ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+
+/* ---------- TABLES ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th {
+  background: var(--primary);
+  color: white;
+  padding: 13px;
+  text-align: left;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover {
+  background: #F8F0F1;
+}
+
+
+/* ---------- BADGES ---------- */
+
+.badge-success {
+  background: #D8F3E4;
+  color: #146C43;
+}
+
+.badge-danger {
+  background: #FCE1E3;
+  color: #B02A37;
+}
+
+.badge-warning {
+  background: #FFF1C7;
+  color: #805B00;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+
+/* ---------- SELECTION ---------- */
+
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+
+/* ---------- UTILITY CLASSES ---------- */
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-gold {
+  color: var(--secondary);
+}
+
+.bg-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.bg-gold {
+  background: var(--secondary);
+  color: var(--primary-dark);
+}
+
+.bg-white {
+  background: white;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  button,
+  .btn {
+    padding: 9px 15px;
+  }
+}
