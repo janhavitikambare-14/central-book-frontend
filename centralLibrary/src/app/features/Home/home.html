@@ -1,32 +1,18 @@
 
 <!-- COLLEGE HEADER -->
 <header class="college-header">
-  <div class="college-brand">
-    <div class="jspm-logo">
-      <span class="logo-mark">JSPM</span>
-      <small>ज्ञानम् परमं ध्येयम्</small>
-    </div>
-  </div>
+  <div class="college-brand"></div>
 
   <div class="college-info">
-    <span class="trust-name">Jaikranti Shikshan Prasarak Mandal's</span>
     <h1>CENTRAL DIGITAL LIBRARY</h1>
-    <p>Affiliated to Swami Ramanand Teerth Marathwada University, Nanded</p>
-    <p>JSPM Campus, MIDC, Near PVR Talkies, Latur, Maharashtra</p>
-  </div>
-
-  <div class="naac-logo">
-    <div class="naac-circle">
-      NAAC
-      <strong>ACCREDITED</strong>
-    </div>
-    <small>NAAC Accredited</small>
+    
   </div>
 </header>
 
 <!-- NAVIGATION -->
 <nav class="navbar">
   <div class="nav-container">
+
     <a routerLink="/" class="nav-logo">
       CENTRAL <span>DIGITAL LIBRARY</span>
     </a>
@@ -39,28 +25,30 @@
     </button>
 
     <div class="nav-links" [class.open]="menuOpen">
+
       <a routerLink="/" (click)="closeMenu()">Home</a>
       <a href="#about" (click)="closeMenu()">About Us</a>
       <a href="#features" (click)="closeMenu()">Features</a>
       <a href="#services" (click)="closeMenu()">Services</a>
       <a href="#contact" (click)="closeMenu()">Contact Us</a>
 
-      <a routerLink="/login" class="login-btn" (click)="closeMenu()">
+      <a routerLink="/login"
+         class="login-btn"
+         (click)="closeMenu()">
         Librarian Login
       </a>
 
-      <a routerLink="/students/register"
-         class="register-btn"
-         (click)="closeMenu()">
-        Student Register
-      </a>
+      
+
     </div>
   </div>
 </nav>
 
 <!-- HERO SECTION -->
 <section class="hero">
+
   <div class="hero-content">
+
     <span class="hero-tag">SMART DIGITAL LIBRARY</span>
 
     <h2>
@@ -78,18 +66,18 @@
     </p>
 
     <div class="hero-buttons">
-      <a routerLink="/students/register" class="btn-gold">
-        Student Registration →
-      </a>
 
+     
       <a href="#about" class="btn-outline">
         Explore Library
       </a>
+
     </div>
 
     <div class="hero-note">
       <span>✦</span> Learn Today, Lead Tomorrow
     </div>
+
   </div>
 
   <div class="hero-decoration">
@@ -97,39 +85,53 @@
     <h3>Knowledge</h3>
     <p>Opens Every Door</p>
   </div>
+
 </section>
 
 <!-- ANNOUNCEMENT -->
 <div class="announcement">
+
   <span class="announcement-label">LATEST UPDATES</span>
+
   <div class="announcement-text">
-    Welcome to Central Digital Library – Your Digital Learning Partner
+    Welcome to Central Digital Library –
+    Your Digital Learning Partner
   </div>
+
 </div>
 
 <!-- ABOUT SECTION -->
 <section class="welcome-section" id="about">
+
   <div class="section-heading">
+
     <span class="section-label">ABOUT OUR LIBRARY</span>
-    <h2>Welcome to <span>Central Digital Library</span></h2>
+
+    <h2>
+      Welcome to <span>Central Digital Library</span>
+    </h2>
+
     <div class="heading-line"></div>
-    <p>
-      A modern digital library initiative of Swami Vivekanand
-      Mahavidyalaya, Latur.
-    </p>
+
+   
   </div>
 
   <div class="welcome-content">
+
     <div class="welcome-image">
+
       <div class="image-placeholder">
         <span>📖</span>
         <h3>Digital Knowledge Hub</h3>
         <p>Read • Learn • Grow</p>
       </div>
+
     </div>
 
     <div class="welcome-text">
+
       <span class="section-label">OUR VISION</span>
+
       <h2>Making Knowledge Accessible to Everyone</h2>
 
       <p>
@@ -154,20 +156,30 @@
       <a routerLink="/students/register" class="btn-maroon">
         Get Started →
       </a>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- FEATURES -->
+<!-- FEATURES SECTION -->
 <section class="features-section" id="features">
+
   <div class="section-heading">
+
     <span class="section-label">WHY CHOOSE US</span>
+
     <h2>Our <span>Key Features</span></h2>
+
     <div class="heading-line"></div>
+
     <p>Simple, smart and efficient digital library services.</p>
+
   </div>
 
   <div class="features-grid">
+
     <div class="feature-card">
       <div class="feature-icon">📚</div>
       <h3>Book Management</h3>
@@ -203,19 +215,28 @@
       <h3>Secure Access</h3>
       <p>Controlled access to librarian and student services.</p>
     </div>
+
   </div>
+
 </section>
 
-<!-- SERVICES -->
+<!-- SERVICES SECTION -->
 <section class="services-section" id="services">
+
   <div class="section-heading">
+
     <span class="section-label">WHAT WE PROVIDE</span>
+
     <h2>Our Library <span>Services</span></h2>
+
     <div class="heading-line"></div>
+
     <p>Everything needed for a smooth library experience.</p>
+
   </div>
 
   <div class="services-grid">
+
     <div class="service-item">
       <span>01</span>
       <div>
@@ -247,14 +268,20 @@
         <p>Centralized management for authorized librarians.</p>
       </div>
     </div>
+
   </div>
+
 </section>
 
 <!-- CALL TO ACTION -->
 <section class="cta-section">
+
   <div class="cta-content">
+
     <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+
     <h2>Unlock the Power of Knowledge</h2>
+
     <p>
       Join Central Digital Library and explore a smarter
       library experience.
@@ -263,48 +290,70 @@
     <a routerLink="/students/register" class="btn-gold">
       Get Started Today →
     </a>
+
   </div>
+
 </section>
 
 <!-- FOOTER -->
 <footer class="footer" id="contact">
+
   <div class="footer-main">
 
     <div class="footer-brand">
+
       <h2>CENTRAL <span>DIGITAL LIBRARY</span></h2>
+
       <p>
         A digital library initiative of Swami Vivekanand
         Mahavidyalaya, Latur.
       </p>
+
     </div>
 
     <div class="footer-links">
+
       <h3>Quick Links</h3>
+
       <a routerLink="/">Home</a>
       <a routerLink="/login">Librarian Login</a>
       <a routerLink="/students/register">Student Registration</a>
+
     </div>
 
     <div class="footer-links">
+
       <h3>Our Institution</h3>
+
       <p>Swami Vivekanand Mahavidyalaya</p>
       <p>JSPM Campus, MIDC, Latur</p>
       <p>Maharashtra, India</p>
+
     </div>
 
     <div class="footer-links">
+
       <h3>Library Services</h3>
+
       <a href="#features">Book Management</a>
       <a href="#features">Student Services</a>
       <a href="#services">Library Facilities</a>
+
     </div>
 
   </div>
 
   <div class="footer-bottom">
+
     <p>
-      © {{ currentYear }} Central Digital Library. All Rights Reserved.
+      © {{ currentYear }} Central Digital Library.
+      All Rights Reserved.
     </p>
-    <p>Developed for Swami Vivekanand Mahavidyalaya, Latur.</p>
+
+    <p>
+      Developed for Swami Vivekanand Mahavidyalaya, Latur.
+    </p>
+
   </div>
+
 </footer>

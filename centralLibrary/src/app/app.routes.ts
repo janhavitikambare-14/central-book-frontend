@@ -1,14 +1,20 @@
 
+
+
 import { Routes } from '@angular/router';
-import { Home } from './features/Home/home';
+
+import { HomeComponent } from './features/Home/home';
 
 export const routes: Routes = [
+
   {
     path: '',
-    component: Home
+    component: HomeComponent
   },
+
   {
     path: '**',
     redirectTo: ''
   }
+
 ];
