@@ -5,6 +5,7 @@
   box-sizing: border-box;
 }
 
+<<<<<<< HEAD
 :host {
   display: block;
   font-family: Arial, sans-serif;
@@ -377,3 +378,22 @@
     grid-template-columns: 1fr;
   }
 }
+=======
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: #292426;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+>>>>>>> 087e706cf2d258b5191df1d1acf83550b887f2a2

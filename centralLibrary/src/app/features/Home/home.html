@@ -1,1 +1,310 @@
-<p>home works!</p>
+
+<!-- COLLEGE HEADER -->
+<header class="college-header">
+  <div class="college-brand">
+    <div class="jspm-logo">
+      <span class="logo-mark">JSPM</span>
+      <small>ज्ञानम् परमं ध्येयम्</small>
+    </div>
+  </div>
+
+  <div class="college-info">
+    <span class="trust-name">Jaikranti Shikshan Prasarak Mandal's</span>
+    <h1>CENTRAL DIGITAL LIBRARY</h1>
+    <p>Affiliated to Swami Ramanand Teerth Marathwada University, Nanded</p>
+    <p>JSPM Campus, MIDC, Near PVR Talkies, Latur, Maharashtra</p>
+  </div>
+
+  <div class="naac-logo">
+    <div class="naac-circle">
+      NAAC
+      <strong>ACCREDITED</strong>
+    </div>
+    <small>NAAC Accredited</small>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="nav-logo">
+      CENTRAL <span>DIGITAL LIBRARY</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <div class="nav-links" [class.open]="menuOpen">
+      <a routerLink="/" (click)="closeMenu()">Home</a>
+      <a href="#about" (click)="closeMenu()">About Us</a>
+      <a href="#features" (click)="closeMenu()">Features</a>
+      <a href="#services" (click)="closeMenu()">Services</a>
+      <a href="#contact" (click)="closeMenu()">Contact Us</a>
+
+      <a routerLink="/login" class="login-btn" (click)="closeMenu()">
+        Librarian Login
+      </a>
+
+      <a routerLink="/students/register"
+         class="register-btn"
+         (click)="closeMenu()">
+        Student Register
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">SMART DIGITAL LIBRARY</span>
+
+    <h2>
+      Welcome to
+      <span>Central Digital Library</span>
+    </h2>
+
+    <p class="hero-subtitle">
+      Your Gateway to Knowledge, Learning and Digital Education.
+    </p>
+
+    <p class="hero-description">
+      Explore books, access library resources and experience
+      a smarter way of learning with our digital library system.
+    </p>
+
+    <div class="hero-buttons">
+      <a routerLink="/students/register" class="btn-gold">
+        Student Registration →
+      </a>
+
+      <a href="#about" class="btn-outline">
+        Explore Library
+      </a>
+    </div>
+
+    <div class="hero-note">
+      <span>✦</span> Learn Today, Lead Tomorrow
+    </div>
+  </div>
+
+  <div class="hero-decoration">
+    <div class="book-symbol">📚</div>
+    <h3>Knowledge</h3>
+    <p>Opens Every Door</p>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  <span class="announcement-label">LATEST UPDATES</span>
+  <div class="announcement-text">
+    Welcome to Central Digital Library – Your Digital Learning Partner
+  </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="welcome-section" id="about">
+  <div class="section-heading">
+    <span class="section-label">ABOUT OUR LIBRARY</span>
+    <h2>Welcome to <span>Central Digital Library</span></h2>
+    <div class="heading-line"></div>
+    <p>
+      A modern digital library initiative of Swami Vivekanand
+      Mahavidyalaya, Latur.
+    </p>
+  </div>
+
+  <div class="welcome-content">
+    <div class="welcome-image">
+      <div class="image-placeholder">
+        <span>📖</span>
+        <h3>Digital Knowledge Hub</h3>
+        <p>Read • Learn • Grow</p>
+      </div>
+    </div>
+
+    <div class="welcome-text">
+      <span class="section-label">OUR VISION</span>
+      <h2>Making Knowledge Accessible to Everyone</h2>
+
+      <p>
+        Central Digital Library is designed to simplify library
+        management and provide students with a convenient,
+        organized and technology-driven library experience.
+      </p>
+
+      <p>
+        Our platform helps students access library services
+        while enabling librarians to manage books and student
+        records efficiently.
+      </p>
+
+      <ul class="welcome-list">
+        <li>✓ Easy student registration</li>
+        <li>✓ Efficient book management</li>
+        <li>✓ Digital library administration</li>
+        <li>✓ Organized issue and return services</li>
+      </ul>
+
+      <a routerLink="/students/register" class="btn-maroon">
+        Get Started →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-heading">
+    <span class="section-label">WHY CHOOSE US</span>
+    <h2>Our <span>Key Features</span></h2>
+    <div class="heading-line"></div>
+    <p>Simple, smart and efficient digital library services.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>Book Management</h3>
+      <p>Organized management of library books and book records.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🎓</div>
+      <h3>Student Registration</h3>
+      <p>Easy and secure registration for authorized students.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Book Issue</h3>
+      <p>Manage book issuing records and student transactions.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">↩️</div>
+      <h3>Book Return</h3>
+      <p>Maintain accurate book return records efficiently.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Reports</h3>
+      <p>View useful library records and management reports.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Secure Access</h3>
+      <p>Controlled access to librarian and student services.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-heading">
+    <span class="section-label">WHAT WE PROVIDE</span>
+    <h2>Our Library <span>Services</span></h2>
+    <div class="heading-line"></div>
+    <p>Everything needed for a smooth library experience.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-item">
+      <span>01</span>
+      <div>
+        <h3>Book Collection</h3>
+        <p>Access organized information about available books.</p>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <span>02</span>
+      <div>
+        <h3>Student Services</h3>
+        <p>Student registration and library membership management.</p>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <span>03</span>
+      <div>
+        <h3>Issue & Return</h3>
+        <p>Convenient management of book lending activities.</p>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <span>04</span>
+      <div>
+        <h3>Library Administration</h3>
+        <p>Centralized management for authorized librarians.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+  <div class="cta-content">
+    <span>YOUR LEARNING JOURNEY STARTS HERE</span>
+    <h2>Unlock the Power of Knowledge</h2>
+    <p>
+      Join Central Digital Library and explore a smarter
+      library experience.
+    </p>
+
+    <a routerLink="/students/register" class="btn-gold">
+      Get Started Today →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <h2>CENTRAL <span>DIGITAL LIBRARY</span></h2>
+      <p>
+        A digital library initiative of Swami Vivekanand
+        Mahavidyalaya, Latur.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/login">Librarian Login</a>
+      <a routerLink="/students/register">Student Registration</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Our Institution</h3>
+      <p>Swami Vivekanand Mahavidyalaya</p>
+      <p>JSPM Campus, MIDC, Latur</p>
+      <p>Maharashtra, India</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Library Services</h3>
+      <a href="#features">Book Management</a>
+      <a href="#features">Student Services</a>
+      <a href="#services">Library Facilities</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>
+      © {{ currentYear }} Central Digital Library. All Rights Reserved.
+    </p>
+    <p>Developed for Swami Vivekanand Mahavidyalaya, Latur.</p>
+  </div>
+</footer>
