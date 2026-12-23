@@ -1,0 +1,84 @@
+
+<div class="student-login-page">
+
+  <a routerLink="/" class="back-home">← Back to Home</a>
+
+  <div class="student-card">
+
+    <div class="logo">JSPM</div>
+
+    <span class="eyebrow">CENTRAL DIGITAL LIBRARY</span>
+
+    <div class="face-icon">👤</div>
+
+    <h2>Student Face Recognition</h2>
+
+    <p>
+      Position your face inside the camera frame
+      to access your library account.
+    </p>
+
+    <div class="camera-container">
+
+      <video
+        #video
+        autoplay
+        muted
+        playsinline
+        [hidden]="!cameraStarted">
+      </video>
+
+      <div class="camera-placeholder" *ngIf="!cameraStarted">
+        <span>📷</span>
+        <p>Camera is not active</p>
+      </div>
+
+      <div class="face-frame" *ngIf="cameraStarted"></div>
+
+    </div>
+
+    <canvas #canvas hidden></canvas>
+
+    <div class="instructions">
+      <p>✓ Look directly at the camera</p>
+      <p>✓ Ensure proper lighting</p>
+      <p>✓ Remove anything covering your face</p>
+    </div>
+
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <div class="status" *ngIf="message">
+      {{ message }}
+    </div>
+
+    <button
+      *ngIf="!cameraStarted"
+      (click)="startCamera()"
+      [disabled]="loading">
+      Start Camera
+    </button>
+
+    <button
+      *ngIf="cameraStarted"
+      (click)="captureAndRecognize()"
+      [disabled]="loading">
+      {{ loading ? 'Recognizing...' : 'Verify My Face →' }}
+    </button>
+
+    <button
+      *ngIf="cameraStarted"
+      class="stop-btn"
+      (click)="stopCamera()"
+      [disabled]="loading">
+      Stop Camera
+    </button>
+
+    <div class="privacy-note">
+      Your camera is used for student identity verification.
+      It is not used for continuous recording.
+    </div>
+
+  </div>
+</div>

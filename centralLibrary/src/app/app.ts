@@ -9,6 +9,4 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-}
->>>>>>> 087e706cf2d258b5191df1d1acf83550b887f2a2
+export class App {}

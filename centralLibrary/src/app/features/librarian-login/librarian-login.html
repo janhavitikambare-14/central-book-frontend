@@ -1,0 +1,64 @@
+
+<div class="login-page">
+
+  <a routerLink="/" class="back-home">← Back to Home</a>
+
+  <div class="login-card">
+
+    <div class="login-logo">JSPM</div>
+
+    <span class="eyebrow">CENTRAL DIGITAL LIBRARY</span>
+
+    <div class="login-icon">👨‍💼</div>
+
+    <h2>Librarian Login</h2>
+
+    <p>Sign in to manage your digital library.</p>
+
+    <form (ngSubmit)="login()">
+
+      <label>Username</label>
+      <input
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        placeholder="Enter librarian username"
+        autocomplete="username"
+        required
+      />
+
+      <label>Password</label>
+
+      <div class="password-field">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter password"
+          autocomplete="current-password"
+          required
+        />
+
+        <button
+          type="button"
+          (click)="showPassword = !showPassword">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Login to Dashboard →' }}
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      Authorized librarian access only.
+    </div>
+
+  </div>
+</div>

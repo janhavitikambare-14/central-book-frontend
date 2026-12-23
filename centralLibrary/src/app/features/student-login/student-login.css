@@ -1,0 +1,143 @@
+
+.student-login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4b0d1c, #211016);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+}
+
+.back-home {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  color: white;
+  text-decoration: none;
+}
+
+.student-card {
+  width: 100%;
+  max-width: 470px;
+  padding: 35px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.logo {
+  color: #d71920;
+  font-size: 35px;
+  font-weight: 900;
+}
+
+.eyebrow {
+  color: #a47720;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.face-icon {
+  font-size: 42px;
+  margin-top: 20px;
+}
+
+.student-card h2 {
+  color: #4b0d1c;
+}
+
+.student-card > p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.camera-container {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #171717;
+  margin: 25px 0;
+}
+
+.camera-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.camera-container video[hidden] {
+  display: none;
+}
+
+.camera-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+.camera-placeholder span {
+  font-size: 45px;
+}
+
+.face-frame {
+  position: absolute;
+  width: 155px;
+  height: 195px;
+  border: 3px solid #d5a000;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.instructions {
+  text-align: left;
+  color: #777;
+  font-size: 13px;
+  margin: 20px 0;
+}
+
+.student-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #4b0d1c;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.student-card button:disabled {
+  opacity: .6;
+}
+
+.student-card .stop-btn {
+  background: #777;
+}
+
+.error {
+  color: #c62828;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.status {
+  color: #a47720;
+  font-weight: 700;
+}
+
+.privacy-note {
+  color: #999;
+  font-size: 11px;
+  margin-top: 22px;
+  line-height: 1.5;
+}
+     

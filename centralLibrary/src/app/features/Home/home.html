@@ -1,359 +1,120 @@
 
-<!-- COLLEGE HEADER -->
 <header class="college-header">
-  <div class="college-brand"></div>
+
+  <div class="jspm-logo">
+    <h1>JSPM</h1>
+    <small>ज्ञानम् परमं ध्येयम्</small>
+  </div>
 
   <div class="college-info">
+    <span>Jaikranti Shikshan Prasarak Mandal's</span>
+
     <h1>CENTRAL DIGITAL LIBRARY</h1>
-    
+
+    <p>
+      Affiliated to Swami Ramanand Teerth Marathwada
+      University, Nanded
+    </p>
+
+    <p>
+      JSPM Campus, MIDC, Near PVR Talkies,
+      Latur, Maharashtra
+    </p>
   </div>
+
+  <div class="naac">
+    <div class="naac-circle">
+      NAAC
+      <small>ACCREDITED</small>
+    </div>
+    <span>NAAC Accredited</span>
+  </div>
+
 </header>
 
-<!-- NAVIGATION -->
-<nav class="navbar">
-  <div class="nav-container">
+<main class="home-container">
 
-    <a routerLink="/" class="nav-logo">
-      CENTRAL <span>DIGITAL LIBRARY</span>
-    </a>
-
-    <button
-      class="menu-toggle"
-      (click)="toggleMenu()"
-      aria-label="Toggle navigation">
-      ☰
-    </button>
-
-    <div class="nav-links" [class.open]="menuOpen">
-
-      <a routerLink="/" (click)="closeMenu()">Home</a>
-      <a href="#about" (click)="closeMenu()">About Us</a>
-      <a href="#features" (click)="closeMenu()">Features</a>
-      <a href="#services" (click)="closeMenu()">Services</a>
-      <a href="#contact" (click)="closeMenu()">Contact Us</a>
-
-      <a routerLink="/login"
-         class="login-btn"
-         (click)="closeMenu()">
-        Librarian Login
-      </a>
-
-      
-
-    </div>
-  </div>
-</nav>
-
-<!-- HERO SECTION -->
-<section class="hero">
-
-  <div class="hero-content">
-
-    <span class="hero-tag">SMART DIGITAL LIBRARY</span>
-
-    <h2>
-      Welcome to
-      <span>Central Digital Library</span>
-    </h2>
-
-    <p class="hero-subtitle">
-      Your Gateway to Knowledge, Learning and Digital Education.
-    </p>
-
-    <p class="hero-description">
-      Explore books, access library resources and experience
-      a smarter way of learning with our digital library system.
-    </p>
-
-    <div class="hero-buttons">
-
-     
-      <a href="#about" class="btn-outline">
-        Explore Library
-      </a>
-
-    </div>
-
-    <div class="hero-note">
-      <span>✦</span> Learn Today, Lead Tomorrow
-    </div>
-
-  </div>
-
-  <div class="hero-decoration">
-    <div class="book-symbol">📚</div>
-    <h3>Knowledge</h3>
-    <p>Opens Every Door</p>
-  </div>
-
-</section>
-
-<!-- ANNOUNCEMENT -->
-<div class="announcement">
-
-  <span class="announcement-label">LATEST UPDATES</span>
-
-  <div class="announcement-text">
-    Welcome to Central Digital Library –
-    Your Digital Learning Partner
-  </div>
-
-</div>
-
-<!-- ABOUT SECTION -->
-<section class="welcome-section" id="about">
-
-  <div class="section-heading">
-
-    <span class="section-label">ABOUT OUR LIBRARY</span>
+  <div class="welcome">
+    <span class="eyebrow">SMART LIBRARY MANAGEMENT SYSTEM</span>
 
     <h2>
       Welcome to <span>Central Digital Library</span>
     </h2>
 
-    <div class="heading-line"></div>
+    <p>
+      A modern digital library platform designed to make
+      library services smarter, faster and more accessible.
+    </p>
 
-   
+    <div class="divider"></div>
   </div>
 
-  <div class="welcome-content">
+  <div class="login-heading">
+    <h2>Choose Your Portal</h2>
+    <p>Select your login option to continue.</p>
+  </div>
 
-    <div class="welcome-image">
+  <div class="portal-grid">
 
-      <div class="image-placeholder">
-        <span>📖</span>
-        <h3>Digital Knowledge Hub</h3>
-        <p>Read • Learn • Grow</p>
-      </div>
+    <div class="portal-card librarian">
+      <div class="portal-icon">👨‍💼</div>
 
-    </div>
+      <span class="portal-label">ADMINISTRATION</span>
 
-    <div class="welcome-text">
-
-      <span class="section-label">OUR VISION</span>
-
-      <h2>Making Knowledge Accessible to Everyone</h2>
+      <h3>Librarian Portal</h3>
 
       <p>
-        Central Digital Library is designed to simplify library
-        management and provide students with a convenient,
-        organized and technology-driven library experience.
+        Manage books, students, book issues, returns,
+        overdue records and library reports.
       </p>
 
-      <p>
-        Our platform helps students access library services
-        while enabling librarians to manage books and student
-        records efficiently.
-      </p>
-
-      <ul class="welcome-list">
-        <li>✓ Easy student registration</li>
-        <li>✓ Efficient book management</li>
-        <li>✓ Digital library administration</li>
-        <li>✓ Organized issue and return services</li>
+      <ul>
+        <li>Book Management</li>
+        <li>Student Management</li>
+        <li>Issue & Return</li>
+        <li>Reports & Records</li>
       </ul>
 
-      <a routerLink="/students/register" class="btn-maroon">
-        Get Started →
+      <a routerLink="/librarian/login" class="portal-btn">
+        Librarian Login →
       </a>
-
     </div>
 
-  </div>
+    <div class="portal-card student">
+      <div class="portal-icon">🎓</div>
 
-</section>
+      <span class="portal-label">STUDENT ACCESS</span>
 
-<!-- FEATURES SECTION -->
-<section class="features-section" id="features">
-
-  <div class="section-heading">
-
-    <span class="section-label">WHY CHOOSE US</span>
-
-    <h2>Our <span>Key Features</span></h2>
-
-    <div class="heading-line"></div>
-
-    <p>Simple, smart and efficient digital library services.</p>
-
-  </div>
-
-  <div class="features-grid">
-
-    <div class="feature-card">
-      <div class="feature-icon">📚</div>
-      <h3>Book Management</h3>
-      <p>Organized management of library books and book records.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">👨‍🎓</div>
-      <h3>Student Registration</h3>
-      <p>Easy and secure registration for authorized students.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">📋</div>
-      <h3>Book Issue</h3>
-      <p>Manage book issuing records and student transactions.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">↩️</div>
-      <h3>Book Return</h3>
-      <p>Maintain accurate book return records efficiently.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>Reports</h3>
-      <p>View useful library records and management reports.</p>
-    </div>
-
-    <div class="feature-card">
-      <div class="feature-icon">🔐</div>
-      <h3>Secure Access</h3>
-      <p>Controlled access to librarian and student services.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- SERVICES SECTION -->
-<section class="services-section" id="services">
-
-  <div class="section-heading">
-
-    <span class="section-label">WHAT WE PROVIDE</span>
-
-    <h2>Our Library <span>Services</span></h2>
-
-    <div class="heading-line"></div>
-
-    <p>Everything needed for a smooth library experience.</p>
-
-  </div>
-
-  <div class="services-grid">
-
-    <div class="service-item">
-      <span>01</span>
-      <div>
-        <h3>Book Collection</h3>
-        <p>Access organized information about available books.</p>
-      </div>
-    </div>
-
-    <div class="service-item">
-      <span>02</span>
-      <div>
-        <h3>Student Services</h3>
-        <p>Student registration and library membership management.</p>
-      </div>
-    </div>
-
-    <div class="service-item">
-      <span>03</span>
-      <div>
-        <h3>Issue & Return</h3>
-        <p>Convenient management of book lending activities.</p>
-      </div>
-    </div>
-
-    <div class="service-item">
-      <span>04</span>
-      <div>
-        <h3>Library Administration</h3>
-        <p>Centralized management for authorized librarians.</p>
-      </div>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CALL TO ACTION -->
-<section class="cta-section">
-
-  <div class="cta-content">
-
-    <span>YOUR LEARNING JOURNEY STARTS HERE</span>
-
-    <h2>Unlock the Power of Knowledge</h2>
-
-    <p>
-      Join Central Digital Library and explore a smarter
-      library experience.
-    </p>
-
-    <a routerLink="/students/register" class="btn-gold">
-      Get Started Today →
-    </a>
-
-  </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer class="footer" id="contact">
-
-  <div class="footer-main">
-
-    <div class="footer-brand">
-
-      <h2>CENTRAL <span>DIGITAL LIBRARY</span></h2>
+      <h3>Student Portal</h3>
 
       <p>
-        A digital library initiative of Swami Vivekanand
-        Mahavidyalaya, Latur.
+        Access your personal library account using
+        secure face recognition.
       </p>
 
-    </div>
+      <ul>
+        <li>Face Recognition Login</li>
+        <li>View Student Profile</li>
+        <li>View Issued Books</li>
+        <li>Check Return Dates</li>
+      </ul>
 
-    <div class="footer-links">
-
-      <h3>Quick Links</h3>
-
-      <a routerLink="/">Home</a>
-      <a routerLink="/login">Librarian Login</a>
-      <a routerLink="/students/register">Student Registration</a>
-
-    </div>
-
-    <div class="footer-links">
-
-      <h3>Our Institution</h3>
-
-      <p>Swami Vivekanand Mahavidyalaya</p>
-      <p>JSPM Campus, MIDC, Latur</p>
-      <p>Maharashtra, India</p>
-
-    </div>
-
-    <div class="footer-links">
-
-      <h3>Library Services</h3>
-
-      <a href="#features">Book Management</a>
-      <a href="#features">Student Services</a>
-      <a href="#services">Library Facilities</a>
-
+      <a routerLink="/student/login" class="portal-btn">
+        Student Login →
+      </a>
     </div>
 
   </div>
 
-  <div class="footer-bottom">
-
-    <p>
-      © {{ currentYear }} Central Digital Library.
-      All Rights Reserved.
-    </p>
-
-    <p>
-      Developed for Swami Vivekanand Mahavidyalaya, Latur.
-    </p>
-
+  <div class="home-note">
+    <span>✦</span>
+    Learn Today, Lead Tomorrow
   </div>
 
+</main>
+
+<footer>
+  <h3>CENTRAL DIGITAL LIBRARY</h3>
+  <p>Swami Vivekanand Mahavidyalaya, Latur.</p>
+  <p>© {{ 2026 }} Central Digital Library. All Rights Reserved.</p>
 </footer>

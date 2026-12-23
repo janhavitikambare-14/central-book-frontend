@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
 * {
   margin: 0;
   padding: 0;
@@ -10,16 +12,19 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #ffffff;
-  color: #292426;
-  overflow-x: hidden;
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f7f5f2;
+  color: #30272a;
 }
 
-button,
-input,
-textarea,
-select {
+button, input {
   font-family: inherit;
 }
 
+button {
+  transition: .2s ease;
+}
+
+a {
+  transition: .2s ease;
+}

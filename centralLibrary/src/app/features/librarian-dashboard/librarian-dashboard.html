@@ -1,0 +1,102 @@
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <h2>JSPM</h2>
+      <span>CENTRAL LIBRARY</span>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">👨‍💼</div>
+      <h3>{{ librarianName }}</h3>
+      <small>Library Administrator</small>
+    </div>
+
+    <nav>
+      <button
+        *ngFor="let item of menuItems"
+        [class.active]="activePage === item"
+        (click)="selectPage(item)">
+        <span>{{ item }}</span>
+      </button>
+    </nav>
+
+    <button class="logout" (click)="logout()">
+      ↪ Logout
+    </button>
+
+  </aside>
+
+  <main class="dashboard-main">
+
+    <header class="topbar">
+      <div>
+        <h2>{{ activePage }}</h2>
+        <p>Central Digital Library Management</p>
+      </div>
+
+      <div class="admin-badge">
+        👨‍💼 Librarian
+      </div>
+    </header>
+
+    <section *ngIf="activePage === 'Dashboard'">
+
+      <div class="welcome-banner">
+        <div>
+          <h2>Welcome Back, {{ librarianName }}!</h2>
+          <p>Manage your library operations from one place.</p>
+        </div>
+        <span>📚</span>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card" *ngFor="let stat of stats">
+          <div class="stat-icon">{{ stat.icon }}</div>
+          <p>{{ stat.title }}</p>
+          <h2>{{ stat.value }}</h2>
+        </div>
+
+      </div>
+
+      <div class="content-card">
+        <h3>Library Management</h3>
+        <p>
+          Select an option from the sidebar to manage your
+          digital library.
+        </p>
+      </div>
+
+      <div class="quick-actions">
+        <button (click)="selectPage('Manage Books')">
+          📚 Manage Books
+        </button>
+
+        <button (click)="selectPage('Manage Students')">
+          🎓 Manage Students
+        </button>
+
+        <button (click)="selectPage('Issue Books')">
+          📖 Issue Books
+        </button>
+
+        <button (click)="selectPage('Reports')">
+          📊 View Reports
+        </button>
+      </div>
+
+    </section>
+
+    <section *ngIf="activePage !== 'Dashboard'" class="content-card">
+      <h2>{{ activePage }}</h2>
+      <p>
+        {{ activePage }} module is ready for integration
+        with the library backend.
+      </p>
+    </section>
+
+  </main>
+</div>

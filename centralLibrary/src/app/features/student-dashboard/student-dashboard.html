@@ -1,0 +1,105 @@
+
+<div class="student-dashboard">
+
+  <aside class="student-sidebar">
+
+    <div class="brand">
+      <h2>JSPM</h2>
+      <span>CENTRAL DIGITAL LIBRARY</span>
+    </div>
+
+    <div class="student-profile">
+      <img
+        *ngIf="student?.photoUrl"
+        [src]="student.photoUrl"
+        alt="Student profile"
+      />
+
+      <div *ngIf="!student?.photoUrl" class="student-avatar">
+        🎓
+      </div>
+
+      <h3>{{ student?.studentName || 'Student' }}</h3>
+      <small>Verified Student</small>
+    </div>
+
+    <nav>
+      <button
+        *ngFor="let item of menuItems"
+        [class.active]="activePage === item"
+        (click)="selectPage(item)">
+        {{ item }}
+      </button>
+    </nav>
+
+    <button class="logout" (click)="logout()">
+      ↪ Logout
+    </button>
+
+  </aside>
+
+  <main class="student-main">
+
+    <header class="student-topbar">
+      <div>
+        <h2>{{ activePage }}</h2>
+        <p>Your personal library portal</p>
+      </div>
+
+      <span class="verified">✓ Face Verified</span>
+    </header>
+
+    <section *ngIf="activePage === 'Dashboard'">
+
+      <div class="student-welcome">
+        <h2>Hello, {{ student?.studentName || 'Student' }}!</h2>
+        <p>
+          Welcome to your Central Digital Library account.
+        </p>
+      </div>
+
+      <div class="student-info">
+
+        <div class="info-card">
+          <span>STUDENT NAME</span>
+          <h3>{{ student?.studentName || '-' }}</h3>
+        </div>
+
+        <div class="info-card">
+          <span>MOBILE NUMBER</span>
+          <h3>{{ student?.mobileNumber || '-' }}</h3>
+        </div>
+
+        <div class="info-card">
+          <span>DEPARTMENT</span>
+          <h3>{{ student?.department || '-' }}</h3>
+        </div>
+
+        <div class="info-card">
+          <span>CLASS</span>
+          <h3>{{ student?.studentClass || '-' }}</h3>
+        </div>
+
+      </div>
+
+      <div class="student-message">
+        <h3>📚 Your Digital Library</h3>
+        <p>
+          View your library membership information and
+          access your book-related services.
+        </p>
+      </div>
+
+    </section>
+
+    <section *ngIf="activePage !== 'Dashboard'" class="student-message">
+      <h2>{{ activePage }}</h2>
+      <p>
+        Your {{ activePage.toLowerCase() }} information
+        will be displayed here after connecting the
+        corresponding backend service.
+      </p>
+    </section>
+
+  </main>
+</div>
