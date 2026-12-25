@@ -1,702 +1,334 @@
 
-<div class="dashboard-container">
-
-  <!-- SIDEBAR -->
+<div class="dashboard-layout">
   <aside class="sidebar">
-
-    <div class="sidebar-logo">
-      <div class="logo-icon">📚</div>
-      <h2>CENTRAL LIBRARY</h2>
-      <p>SMART DIGITAL LIBRARY</p>
+    <div class="sidebar-brand">
+      <h2>JSPM</h2>
+      <span>CENTRAL DIGITAL LIBRARY</span>
     </div>
 
-    <div class="sidebar-menu">
+    <div class="profile">
+      <img *ngIf="photoPreview" [src]="photoPreview" class="sidebar-photo" alt="Student">
+      <div *ngIf="!photoPreview" class="avatar">🎓</div>
+      <h3>{{ studentName }}</h3>
+      <small>Student</small>
+    </div>
 
-      <button
-        *ngFor="let item of menuItems"
+    <nav>
+      <button *ngFor="let item of menuItems"
         [class.active]="activePage === item"
         (click)="selectPage(item)">
-
-        <span>{{ item }}</span>
-
+        {{ item }}
       </button>
+    </nav>
 
-    </div>
-
-    <button class="logout-btn" (click)="logout()">
-      <span>↪</span> Logout
-    </button>
-
+    <button class="logout" (click)="logout()">↪ Logout</button>
   </aside>
 
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
-
-    <!-- HEADER -->
-    <header class="top-header">
-
+  <main class="dashboard-main">
+    <header class="topbar">
       <div>
-        <h1>{{ activePage }}</h1>
-        <p>Welcome to Central Digital Library</p>
+        <h2>{{ activePage }}</h2>
+        <p>Central Digital Library Management System</p>
       </div>
-
-      <div class="header-profile">
-
-        <img
-          *ngIf="photoPreview"
-          [src]="photoPreview"
-          alt="Student Profile">
-
-        <div
-          *ngIf="!photoPreview"
-          class="profile-placeholder small">
-          {{ studentName.charAt(0).toUpperCase() }}
-        </div>
-
-        <div>
-          <strong>{{ studentName }}</strong>
-          <small>Student</small>
-        </div>
-
-      </div>
-
+      <div class="admin-badge">🎓 {{ studentName }}</div>
     </header>
 
-    <!-- GLOBAL MESSAGE -->
-    <div
-      *ngIf="message"
-      class="request-message"
-      [ngClass]="messageType">
-
-      {{ message }}
-
+    <div *ngIf="message" class="alert"
+      [class.success]="messageType === 'success'"
+      [class.error]="messageType === 'error'">
+      <span>{{ message }}</span>
+      <button (click)="message = ''">×</button>
     </div>
 
-    <!-- DASHBOARD PAGE -->
-    <section *ngIf="activePage === 'Dashboard'">
+    <!-- HOME DASHBOARD -->
+    <section *ngIf="activePage === 'Dashboard'" class="student-home">
+      <div class="library-title">
+        <h1>CENTRAL LIBRARY</h1>
+        <p>Student Dashboard</p>
+      </div>
 
-      <div class="welcome-card">
+      <div class="student-home-layout">
+        <div class="student-information">
+          <h2>Student Information</h2>
+
+          <div class="student-photo-box">
+            <img *ngIf="photoPreview" [src]="photoPreview" alt="Student Photo">
+            <div *ngIf="!photoPreview" class="photo-placeholder">
+              <span>👤</span><p>Student Photo</p>
+            </div>
+          </div>
+
+          <div class="student-details-list">
+            <div class="student-detail"><span>Name</span><strong>{{ studentName }}</strong></div>
+            <div class="student-detail"><span>Mobile No.</span><strong>{{ mobileNumber }}</strong></div>
+            <div class="student-detail"><span>Class</span><strong>{{ studentClass }}</strong></div>
+            <div class="student-detail"><span>Department</span><strong>{{ department }}</strong></div>
+            <div class="student-detail"><span>Email</span><strong>{{ student?.email || 'Not available' }}</strong></div>
+          </div>
+
+          <button class="primary-btn" (click)="selectPage('My Profile')">Edit Profile</button>
+        </div>
+
+        <div class="student-quick-actions">
+          <button class="student-action-card" (click)="selectPage('Available Books')">
+            <span class="action-icon">📚</span>
+            <span class="action-title">Explore Books</span>
+            <small>Search and request library books</small>
+            <span class="action-arrow">→</span>
+          </button>
+
+          <button class="student-action-card" (click)="selectPage('My Book Requests')">
+            <span class="action-icon">📝</span>
+            <span class="action-title">My Request Books</span>
+            <small>View your request status</small>
+            <span class="action-arrow">→</span>
+          </button>
+
+          <button class="student-action-card" (click)="selectPage('My Issued Books')">
+            <span class="action-icon">📖</span>
+            <span class="action-title">My Issued Books</span>
+            <small>View books issued to you</small>
+            <span class="action-arrow">→</span>
+          </button>
+
+          <button class="student-action-card" (click)="selectPage('Return Books')">
+            <span class="action-icon">↩️</span>
+            <span class="action-title">Return Books</span>
+            <small>Submit a book return request</small>
+            <span class="action-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card"><span>📚</span><p>Available Titles</p><h2>{{ books.length }}</h2></div>
+        <div class="summary-card"><span>📝</span><p>Pending Requests</p><h2>{{ pendingRequests.length }}</h2></div>
+        <div class="summary-card"><span>📖</span><p>Active Issued Books</p><h2>{{ activeIssuedBooks.length }}</h2></div>
+        <div class="summary-card"><span>↩️</span><p>Return Requests</p><h2>{{ returnRequests.length }}</h2></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section *ngIf="activePage === 'My Profile'" class="content-card">
+      <h2>My Profile</h2>
+      <div class="profile-edit">
+        <img *ngIf="photoPreview" [src]="photoPreview" alt="Profile photo">
+        <div *ngIf="!photoPreview" class="photo-placeholder profile-placeholder">👤</div>
+        <label class="upload-btn">
+          Upload Profile Photo
+          <input type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="uploadPhoto($event)">
+        </label>
+        <small>JPG, PNG or WEBP. Maximum 5 MB.</small>
+      </div>
+      <div class="details-grid">
+        <p><b>Name:</b> {{ studentName }}</p>
+        <p><b>Mobile:</b> {{ mobileNumber }}</p>
+        <p><b>Class:</b> {{ studentClass }}</p>
+        <p><b>Department:</b> {{ department }}</p>
+        <p><b>Email:</b> {{ student?.email || 'Not available' }}</p>
+      </div>
+    </section>
+
+    <!-- EXPLORE BOOKS -->
+    <section *ngIf="activePage === 'Available Books'" class="content-card">
+      <div class="section-heading">
+        <div>
+          <h2>Explore Library Books</h2>
+          <p>Search the library catalogue and select books to request.</p>
+        </div>
+        <span class="count-badge">{{ filteredBooks.length }} Books Found</span>
+      </div>
+
+      <div class="advanced-search">
+        <div class="search-main">
+          <label>Search Books</label>
+          <input [(ngModel)]="searchText"
+            placeholder="Search by title, author, category or ISBN...">
+        </div>
 
         <div>
-          <span class="welcome-label">STUDENT PORTAL</span>
-
-          <h2>Welcome, {{ studentName }}!</h2>
-
-          <p>
-            Explore books, send book requests and manage your
-            library activities from one place.
-          </p>
+          <label>Category</label>
+          <select [(ngModel)]="selectedCategory">
+            <option *ngFor="let category of categories" [value]="category">{{ category }}</option>
+          </select>
         </div>
 
-        <div class="welcome-icon">📚</div>
+        <div>
+          <label>Availability</label>
+          <select [(ngModel)]="availabilityFilter">
+            <option value="all">All Books</option>
+            <option value="available">Available Only</option>
+            <option value="unavailable">Unavailable</option>
+          </select>
+        </div>
 
+        <div>
+          <label>Sort By</label>
+          <select [(ngModel)]="sortBy">
+            <option value="title">Book Title</option>
+            <option value="author">Author</option>
+            <option value="available">Most Available</option>
+          </select>
+        </div>
+
+        <button class="clear-btn" (click)="clearSearch()">Clear Filters</button>
       </div>
 
-      <!-- STATISTICS -->
-      <div class="stats-grid">
-
-        <div class="stat-card">
-          <div class="stat-icon">📖</div>
-          <h3>Total Books</h3>
-          <h2>{{ totalBooks }}</h2>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon">📚</div>
-          <h3>Available Books</h3>
-          <h2>{{ availableBooksCount }}</h2>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon">📋</div>
-          <h3>Pending Requests</h3>
-          <h2>{{ pendingRequestsCount }}</h2>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon">📕</div>
-          <h3>Issued Books</h3>
-          <h2>{{ issuedBooksCount }}</h2>
-        </div>
-
+      <div class="selection-toolbar">
+        <span><b>{{ selectedCount }}</b> book(s) selected</span>
+        <button class="primary-btn" [disabled]="selectedCount === 0 || sendingRequest"
+          (click)="sendSelectedRequests()">
+          {{ sendingRequest ? 'Sending...' : '📩 Send Book Request' }}
+        </button>
       </div>
 
-      <!-- STUDENT INFORMATION -->
-      <div class="dashboard-section">
-
-        <div class="section-heading">
-          <div>
-            <span class="section-subtitle">YOUR ACCOUNT</span>
-            <h2 class="section-title">Student Information</h2>
-          </div>
-
-          <button
-            class="outline-btn"
-            (click)="selectPage('My Profile')">
-            View Profile
-          </button>
-        </div>
-
-        <div class="student-summary">
-
-          <div class="summary-photo">
-
-            <img
-              *ngIf="photoPreview"
-              [src]="photoPreview"
-              alt="Student Photo">
-
-            <div
-              *ngIf="!photoPreview"
-              class="profile-placeholder">
-              {{ studentName.charAt(0).toUpperCase() }}
-            </div>
-
-          </div>
-
-          <div class="summary-details">
-
-            <div>
-              <span>Student Name</span>
-              <strong>{{ studentName }}</strong>
-            </div>
-
-            <div>
-              <span>Mobile Number</span>
-              <strong>{{ mobileNumber }}</strong>
-            </div>
-
-            <div>
-              <span>Department</span>
-              <strong>{{ department }}</strong>
-            </div>
-
-            <div>
-              <span>Class</span>
-              <strong>{{ studentClass }}</strong>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- QUICK ACTIONS -->
-      <div class="dashboard-section">
-
-        <h2 class="section-title">Quick Actions</h2>
-
-        <div class="quick-actions">
-
-          <button
-            class="quick-action-card"
-            (click)="selectPage('Available Books')">
-
-            <span>📚</span>
-            <h3>Explore Books</h3>
-            <p>Search and request available books.</p>
-
-          </button>
-
-          <button
-            class="quick-action-card"
-            (click)="selectPage('My Book Requests')">
-
-            <span>📋</span>
-            <h3>My Requests</h3>
-            <p>Check your book request status.</p>
-
-          </button>
-
-          <button
-            class="quick-action-card"
-            (click)="selectPage('My Issued Books')">
-
-            <span>📖</span>
-            <h3>Issued Books</h3>
-            <p>View your currently issued books.</p>
-
-          </button>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- MY PROFILE -->
-    <section *ngIf="activePage === 'My Profile'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">PERSONAL DETAILS</span>
-        <h2 class="section-title">My Student Profile</h2>
-
-        <div class="profile-container">
-
-          <div class="profile-photo-wrapper">
-
-            <img
-              *ngIf="photoPreview"
-              [src]="photoPreview"
-              alt="Student Photo"
-              class="profile-photo">
-
-            <div
-              *ngIf="!photoPreview"
-              class="profile-placeholder large">
-              {{ studentName.charAt(0).toUpperCase() }}
-            </div>
-
-            <label class="photo-upload">
-              📷 Change Profile Photo
-
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                (change)="uploadPhoto($event)">
-
-            </label>
-
-            <small>JPG, PNG or WEBP. Maximum 5MB.</small>
-
-          </div>
-
-          <div class="profile-details">
-
-            <div class="detail-row">
-              <span>Student Name</span>
-              <strong>{{ studentName }}</strong>
-            </div>
-
-            <div class="detail-row">
-              <span>Mobile Number</span>
-              <strong>{{ mobileNumber }}</strong>
-            </div>
-
-            <div class="detail-row">
-              <span>Email Address</span>
-              <strong>{{ student?.email || 'Not available' }}</strong>
-            </div>
-
-            <div class="detail-row">
-              <span>Department</span>
-              <strong>{{ department }}</strong>
-            </div>
-
-            <div class="detail-row">
-              <span>Class</span>
-              <strong>{{ studentClass }}</strong>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- AVAILABLE BOOKS -->
-    <section *ngIf="activePage === 'Available Books'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">LIBRARY COLLECTION</span>
-        <h2 class="section-title">Explore Available Books</h2>
-
-        <p class="section-description">
-          Search by book name, author or category.
-          Select multiple books and send your request.
-        </p>
-
-        <!-- ADVANCED SEARCH -->
-        <div class="search-panel">
-
-          <div class="search-input-wrapper">
-            <span>🔍</span>
-
-            <input
-              type="text"
-              [(ngModel)]="searchText"
-              placeholder="Search book name, author or category...">
-
-            <button
-              *ngIf="searchText"
-              class="clear-search"
-              (click)="searchText = ''">
-              ✕
-            </button>
-
-          </div>
-
-          <span class="result-count">
-            {{ filteredBooks.length }} books found
-          </span>
-
-        </div>
-
-        <!-- BOOK GRID -->
-        <div class="books-grid" *ngIf="filteredBooks.length > 0">
-
-          <div
-            class="book-card"
-            *ngFor="let book of filteredBooks"
-            [class.selected]="isBookSelected(book.id)">
-
-            <div class="book-card-top">
-
-              <div class="book-icon">📘</div>
-
-              <span
-                class="availability-badge"
-                [class.unavailable]="book.availableCopies <= 0">
-
-                {{ book.availableCopies > 0 ? 'Available' : 'Unavailable' }}
-
-              </span>
-
-            </div>
-
-            <span class="book-category">
-              {{ book.category }}
-            </span>
-
+      <div class="book-grid">
+        <article class="book-card" *ngFor="let book of filteredBooks">
+          <div class="book-cover">{{ book.cover || '📘' }}</div>
+          <div class="book-info">
             <h3>{{ book.title }}</h3>
-
-            <p>
-              <strong>Author:</strong>
-              {{ book.author }}
-            </p>
-
-            <p>
-              <strong>Available Copies:</strong>
-              {{ book.availableCopies }}
-            </p>
-
-            <label class="book-select">
-
-              <input
-                type="checkbox"
-                [checked]="isBookSelected(book.id)"
-                [disabled]="book.availableCopies <= 0"
-                (change)="toggleBookSelection(
-                  book,
-                  $any($event.target).checked
-                )">
-
-              Select this book
-
-            </label>
-
+            <p><b>Author:</b> {{ book.author }}</p>
+            <p><b>Category:</b> {{ book.category }}</p>
+            <p><b>ISBN:</b> {{ book.isbn || '-' }}</p>
+            <p><b>Available:</b> {{ book.availableCopies }} / {{ book.totalCopies }}</p>
+            <span class="status" [class.issued]="book.availableCopies > 0"
+              [class.overdue]="book.availableCopies <= 0">
+              {{ book.availableCopies > 0 ? 'Available' : 'Unavailable' }}
+            </span>
           </div>
 
+          <label class="select-book">
+            <input type="checkbox"
+              [checked]="isBookSelected(book.id)"
+              [disabled]="book.availableCopies <= 0 || sendingRequest"
+              (change)="toggleBookSelection(book, $any($event.target).checked)">
+            Select this book
+          </label>
+        </article>
+
+        <div *ngIf="filteredBooks.length === 0" class="empty-state">
+          <span>🔎</span>
+          <h3>No books found</h3>
+          <p>Try another title, author, ISBN or category.</p>
+          <button class="secondary-btn" (click)="clearSearch()">Clear Search</button>
         </div>
-
-        <!-- NO BOOKS -->
-        <div
-          class="empty-state"
-          *ngIf="filteredBooks.length === 0">
-
-          <span>📚</span>
-          <h3>No Books Found</h3>
-
-          <p>
-            Try searching with another book name, author or category.
-          </p>
-
-        </div>
-
-        <!-- REQUEST PANEL -->
-        <div class="request-panel">
-
-          <div class="request-info">
-            <span>Selected Books</span>
-            <strong>{{ selectedCount }}</strong>
-            <small>book(s) selected</small>
-          </div>
-
-          <button
-            class="send-request-btn"
-            [disabled]="selectedCount === 0"
-            (click)="sendSelectedRequests()">
-
-            📩 Send Request to Librarian
-
-          </button>
-
-        </div>
-
       </div>
 
+      <div class="selection-toolbar bottom-toolbar" *ngIf="filteredBooks.length > 0">
+        <span>{{ selectedCount }} book(s) selected</span>
+        <button class="primary-btn" [disabled]="selectedCount === 0 || sendingRequest"
+          (click)="sendSelectedRequests()">
+          {{ sendingRequest ? 'Sending...' : 'Send Selected Requests' }}
+        </button>
+      </div>
     </section>
 
-    <!-- MY BOOK REQUESTS -->
-    <section *ngIf="activePage === 'My Book Requests'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">REQUEST MANAGEMENT</span>
-        <h2 class="section-title">My Book Requests</h2>
-
-        <div class="table-container">
-
-          <table>
-
-            <thead>
-              <tr>
-                <th>Sr. No.</th>
-                <th>Book Name</th>
-                <th>Request Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <tr *ngFor="let request of requests; let i = index">
-
-                <td>{{ i + 1 }}</td>
-                <td>{{ request.bookTitle }}</td>
-
-                <td>
-                  <span
-                    class="status-badge"
-                    [ngClass]="{
-                      'status-pending': request.status === 'Pending',
-                      'status-approved': request.status === 'Issued',
-                      'status-rejected': request.status === 'Rejected'
-                    }">
-
-                    {{ request.status }}
-
-                  </span>
-                </td>
-
-              </tr>
-
-              <tr *ngIf="requests.length === 0">
-                <td colspan="3" class="empty-table">
-                  No book requests found.
-                </td>
-              </tr>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+    <!-- MY REQUESTS -->
+    <section *ngIf="activePage === 'My Book Requests'" class="content-card">
+      <h2>My Book Requests</h2>
+      <p>Requests submitted by you and their current status.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Book</th><th>Request Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of requests">
+              <td>{{ item.bookTitle }}</td>
+              <td>{{ item.requestDate }}</td>
+              <td><span class="status" [ngClass]="item.status.toLowerCase()">{{ item.status }}</span></td>
+            </tr>
+            <tr *ngIf="requests.length === 0"><td colspan="3" class="empty">You have not requested any books yet.</td></tr>
+          </tbody>
+        </table>
       </div>
-
     </section>
 
-    <!-- ISSUED BOOKS -->
-    <section *ngIf="activePage === 'My Issued Books'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">YOUR BOOKS</span>
-        <h2 class="section-title">My Issued Books</h2>
-
-        <div class="table-container">
-
-          <table>
-
-            <thead>
-              <tr>
-                <th>Sr. No.</th>
-                <th>Book Name</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <tr
-                *ngFor="let book of activeIssuedBooks; let i = index">
-
-                <td>{{ i + 1 }}</td>
-                <td>{{ book.bookTitle }}</td>
-
-                <td>
-                  <span class="status-badge status-issued">
-                    {{ book.status }}
-                  </span>
-                </td>
-
-              </tr>
-
-              <tr *ngIf="activeIssuedBooks.length === 0">
-                <td colspan="3" class="empty-table">
-                  No issued books available.
-                </td>
-              </tr>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+    <!-- MY ISSUED BOOKS -->
+    <section *ngIf="activePage === 'My Issued Books'" class="content-card">
+      <h2>My Issued Books</h2>
+      <p>Books currently issued to you.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of activeIssuedBooks">
+              <td>{{ item.bookTitle }}</td>
+              <td>{{ item.issueDate }}</td>
+              <td>{{ item.returnDate }}</td>
+              <td><span class="status" [ngClass]="item.status.toLowerCase().replace(' ', '-')">{{ item.status }}</span></td>
+            </tr>
+            <tr *ngIf="activeIssuedBooks.length === 0"><td colspan="4" class="empty">No active issued books.</td></tr>
+          </tbody>
+        </table>
       </div>
-
     </section>
 
     <!-- RETURN BOOKS -->
-    <section *ngIf="activePage === 'Return Books'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">BOOK RETURN</span>
-        <h2 class="section-title">Return Your Books</h2>
-
-        <div class="table-container">
-
-          <table>
-
-            <thead>
-              <tr>
-                <th>Sr. No.</th>
-                <th>Book Name</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <tr
-                *ngFor="let book of activeIssuedBooks; let i = index">
-
-                <td>{{ i + 1 }}</td>
-                <td>{{ book.bookTitle }}</td>
-                <td>{{ book.status }}</td>
-
-                <td>
-
-                  <button
-                    class="return-btn"
-                    [disabled]="book.status === 'Return Requested'"
-                    (click)="sendReturnRequest(book)">
-
-                    {{
-                      book.status === 'Return Requested'
-                        ? 'Request Pending'
-                        : 'Request Return'
-                    }}
-
-                  </button>
-
-                </td>
-
-              </tr>
-
-              <tr *ngIf="activeIssuedBooks.length === 0">
-                <td colspan="4" class="empty-table">
-                  No books available for return.
-                </td>
-              </tr>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+    <section *ngIf="activePage === 'Return Books'" class="content-card">
+      <h2>Return Books</h2>
+      <p>Request the librarian to accept a book you have borrowed.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of activeIssuedBooks">
+              <td>{{ item.bookTitle }}</td>
+              <td>{{ item.issueDate }}</td>
+              <td>{{ item.returnDate }}</td>
+              <td>{{ item.status }}</td>
+              <td>
+                <button *ngIf="item.status === 'Issued' || item.status === 'Overdue'"
+                  class="approve-btn" (click)="sendReturnRequest(item)">
+                  Request Return
+                </button>
+                <span *ngIf="item.status === 'Return Requested'" class="status pending">Waiting for librarian</span>
+              </td>
+            </tr>
+            <tr *ngIf="activeIssuedBooks.length === 0"><td colspan="5" class="empty">No books to return.</td></tr>
+          </tbody>
+        </table>
       </div>
-
+      <h3 class="subheading">Returned Books</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of returnedBooks">
+              <td>{{ item.bookTitle }}</td><td>{{ item.issueDate }}</td><td>{{ item.returnDate }}</td>
+              <td><span class="status returned">Returned</span></td>
+            </tr>
+            <tr *ngIf="returnedBooks.length === 0"><td colspan="4" class="empty">No returned books yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- HISTORY -->
-    <section *ngIf="activePage === 'Issue / Return History'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">ACTIVITY RECORD</span>
-        <h2 class="section-title">Issue / Return History</h2>
-
-        <div class="table-container">
-
-          <table>
-
-            <thead>
-              <tr>
-                <th>Sr. No.</th>
-                <th>Book Name</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              <tr *ngFor="let book of history; let i = index">
-
-                <td>{{ i + 1 }}</td>
-                <td>{{ book.bookTitle }}</td>
-                <td>{{ book.status }}</td>
-
-              </tr>
-
-              <tr *ngIf="history.length === 0">
-                <td colspan="3" class="empty-table">
-                  No issue or return history found.
-                </td>
-              </tr>
-
-            </tbody>
-
-          </table>
-
-        </div>
-
+    <section *ngIf="activePage === 'Issue / Return History'" class="content-card">
+      <h2>Issue / Return History</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let item of history">
+              <td>{{ item.bookTitle }}</td><td>{{ item.issueDate }}</td><td>{{ item.returnDate }}</td>
+              <td><span class="status returned">Returned</span></td>
+            </tr>
+            <tr *ngIf="history.length === 0"><td colspan="4" class="empty">No history available.</td></tr>
+          </tbody>
+        </table>
       </div>
-
     </section>
 
     <!-- NOTIFICATIONS -->
-    <section *ngIf="activePage === 'Notifications'">
-
-      <div class="dashboard-section">
-
-        <span class="section-subtitle">LIBRARY UPDATES</span>
-        <h2 class="section-title">Notifications</h2>
-
-        <div
-          class="notification-item"
-          *ngFor="let notification of notifications">
-
-          <span>🔔</span>
-          <p>{{ notification }}</p>
-
-        </div>
-
-        <div
-          class="empty-state"
-          *ngIf="notifications.length === 0">
-
-          <span>🔔</span>
-          <h3>No Notifications</h3>
-          <p>You currently have no new notifications.</p>
-
-        </div>
-
+    <section *ngIf="activePage === 'Notifications'" class="content-card">
+      <h2>Notifications</h2>
+      <div *ngFor="let item of notifications" class="notification-item">🔔 {{ item }}</div>
+      <div *ngIf="notifications.length === 0" class="empty-state">
+        <span>🔔</span><h3>No new notifications</h3>
+        <p>Your book updates will appear here.</p>
       </div>
-
     </section>
 
-    <!-- FOOTER -->
-    <footer class="dashboard-footer">
-
-      <p>
-        © 2026 Central Digital Library |
-        Smart Library Management System
-      </p>
-
-      <span>Powered by JSPM</span>
-
-    </footer>
-
+    <footer class="dashboard-footer">© 2026 Central Digital Library | Student Portal</footer>
   </main>
-
 </div>

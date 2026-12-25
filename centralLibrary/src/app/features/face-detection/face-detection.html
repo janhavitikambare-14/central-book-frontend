@@ -1,0 +1,65 @@
+
+<div class="face-page">
+  <div class="face-card">
+    <div class="face-brand">
+      <h1>JSPM</h1>
+      <p>CENTRAL DIGITAL LIBRARY</p>
+    </div>
+
+    <div class="face-heading">
+      <span class="face-icon">👤</span>
+      <h2>Student Face Verification</h2>
+      <p>Capture your photo to continue to your student dashboard.</p>
+    </div>
+
+    <div class="camera-frame">
+      <video #videoElement autoplay playsinline
+        [hidden]="!cameraActive || captured"></video>
+
+      <img *ngIf="captured" [src]="photoPreview" alt="Captured student photo">
+
+      <div *ngIf="!cameraActive && !captured" class="camera-placeholder">
+        <span>📷</span>
+        <p>Camera preview will appear here</p>
+      </div>
+
+      <div *ngIf="cameraActive" class="face-guide"></div>
+    </div>
+
+    <canvas #canvasElement hidden></canvas>
+
+    <div class="face-message">{{ message }}</div>
+
+    <div class="face-buttons">
+      <button *ngIf="!cameraActive && !captured"
+        class="face-primary" (click)="startCamera()">
+        Start Camera
+      </button>
+
+      <button *ngIf="cameraActive"
+        class="face-primary" (click)="capturePhoto()">
+        Capture Photo
+      </button>
+
+      <button *ngIf="captured"
+        class="face-secondary" (click)="retakePhoto()">
+        Retake Photo
+      </button>
+
+      <button *ngIf="captured"
+        class="face-primary" [disabled]="loading"
+        (click)="continueToDashboard()">
+        {{ loading ? 'Please wait...' : 'Continue to Dashboard' }}
+      </button>
+    </div>
+
+    <button class="back-link" (click)="goToDashboard()">
+      Back to Student Dashboard
+    </button>
+
+    <p class="demo-note">
+      Frontend demonstration: this page captures a camera photo but does not
+      perform real face recognition or identity verification.
+    </p>
+  </div>
+</div>

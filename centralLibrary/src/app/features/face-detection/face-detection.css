@@ -1,0 +1,177 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.face-page {
+  min-height: 100vh;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f5f2;
+  font-family: Arial, sans-serif;
+}
+
+.face-card {
+  width: 100%;
+  max-width: 570px;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  border-top: 6px solid #4b0d1c;
+  box-shadow: 0 8px 30px #4b0d1c12;
+  text-align: center;
+}
+
+.face-brand {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.face-brand h1 {
+  margin: 0;
+  color: #4b0d1c;
+  font-size: 35px;
+}
+
+.face-brand p {
+  margin: 5px 0 0;
+  color: #987d42;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.face-heading {
+  margin: 25px 0;
+}
+
+.face-icon {
+  font-size: 45px;
+}
+
+.face-heading h2 {
+  color: #4b0d1c;
+}
+
+.face-heading p {
+  color: #888;
+  font-size: 14px;
+}
+
+.camera-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 290px;
+  margin: auto;
+  overflow: hidden;
+  border: 3px solid #d5a000;
+  border-radius: 12px;
+  background: #201a1b;
+}
+
+.camera-frame video,
+.camera-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.camera-placeholder span {
+  font-size: 55px;
+}
+
+.face-guide {
+  position: absolute;
+  width: 155px;
+  height: 205px;
+  border: 2px dashed #e0b84e;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.face-message {
+  margin: 20px 0;
+  color: #4b0d1c;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.face-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.face-primary,
+.face-secondary {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.face-primary {
+  background: #4b0d1c;
+  color: white;
+}
+
+.face-primary:hover {
+  background: #6b182b;
+}
+
+.face-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.face-secondary {
+  background: #e9dfc9;
+  color: #4b0d1c;
+}
+
+.back-link {
+  display: block;
+  margin: 20px auto 0;
+  border: 0;
+  background: transparent;
+  color: #4b0d1c;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.demo-note {
+  margin-top: 20px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+  .face-page {
+    padding: 12px;
+  }
+
+  .face-card {
+    padding: 20px 15px;
+  }
+
+  .camera-frame {
+    height: 240px;
+  }
+}

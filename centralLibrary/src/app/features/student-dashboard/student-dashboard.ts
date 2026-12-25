@@ -4,11 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
-import {
-  AuthService,
-  StudentDetails
-} from '../../core/services/auth.service';
-
+import { AuthService, StudentDetails } from '../../core/services/auth.service';
 import {
   LibraryDemoService,
   LibraryBook,
@@ -24,9 +20,7 @@ import {
   styleUrls: ['./student-dashboard.css']
 })
 export class StudentDashboard implements OnInit, OnDestroy {
-
   student: StudentDetails | null = null;
-
   activePage = 'Dashboard';
 
   books: LibraryBook[] = [];
@@ -35,12 +29,16 @@ export class StudentDashboard implements OnInit, OnDestroy {
   history: IssuedBook[] = [];
 
   searchText = '';
-  photoPreview = '';
+  selectedCategory = 'All Categories';
+  availabilityFilter = 'all';
+  sortBy = 'title';
 
   selectedBookIds: number[] = [];
+  photoPreview = '';
 
   message = '';
   messageType: 'success' | 'error' = 'success';
+  sendingRequest = false;
 
   private navigationTimer?: ReturnType<typeof setTimeout>;
 
@@ -58,15 +56,11 @@ export class StudentDashboard implements OnInit, OnDestroy {
   constructor(
     private auth: AuthService,
     private router: Router,
-    private library: LibraryDemoService
+    public library: LibraryDemoService
   ) {}
 
   ngOnInit(): void {
-
-    if (
-      !this.auth.isLoggedIn() ||
-      this.auth.getRole() !== 'STUDENT'
-    ) {
+    if (!this.auth.isLoggedIn() || this.auth.getRole() !== 'STUDENT') {
       this.router.navigate(['/student/login']);
       return;
     }
@@ -83,26 +77,18 @@ export class StudentDashboard implements OnInit, OnDestroy {
       };
     }
 
-    this.photoPreview =
-      localStorage.getItem('studentProfilePhoto') || '';
-
+    this.photoPreview = localStorage.getItem('studentProfilePhoto') || '';
     this.refreshData();
   }
 
   ngOnDestroy(): void {
-
     if (this.navigationTimer) {
       clearTimeout(this.navigationTimer);
     }
-
   }
 
-  // STUDENT DETAILS
-
   get studentName(): string {
-    return this.student?.studentName ||
-      this.student?.name ||
-      'Student';
+    return this.student?.studentName || this.student?.name || 'Student';
   }
 
   get mobileNumber(): string {
@@ -117,296 +103,218 @@ export class StudentDashboard implements OnInit, OnDestroy {
     return this.student?.studentClass || 'Not available';
   }
 
-  // DASHBOARD STATISTICS
+  get categories(): string[] {
+    const values = this.books
+      .map(book => (book.category || '').trim())
+      .filter(Boolean);
 
-  get totalBooks(): number {
-    return this.books.length;
+    return ['All Categories', ...Array.from(new Set(values)).sort()];
   }
-
-  get availableBooksCount(): number {
-    return this.books.filter(
-      book => book.availableCopies > 0
-    ).length;
-  }
-
-  get pendingRequestsCount(): number {
-    return this.pendingRequests.length;
-  }
-
-  get issuedBooksCount(): number {
-    return this.activeIssuedBooks.length;
-  }
-
-  // SEARCH BOOKS
 
   get filteredBooks(): LibraryBook[] {
-
     const search = this.searchText.trim().toLowerCase();
 
-    if (!search) {
-      return this.books;
-    }
+    const result = this.books.filter(book => {
+      const matchesSearch = !search || [
+        book.title,
+        book.author,
+        book.category,
+        book.isbn
+      ].some(value => (value || '').toLowerCase().includes(search));
 
-    return this.books.filter(book =>
-      (book.title || '').toLowerCase().includes(search) ||
-      (book.author || '').toLowerCase().includes(search) ||
-      (book.category || '').toLowerCase().includes(search)
-    );
+      const matchesCategory =
+        this.selectedCategory === 'All Categories' ||
+        book.category === this.selectedCategory;
 
+      const matchesAvailability =
+        this.availabilityFilter === 'all' ||
+        (this.availabilityFilter === 'available' && book.availableCopies > 0) ||
+        (this.availabilityFilter === 'unavailable' && book.availableCopies <= 0);
+
+      return matchesSearch && matchesCategory && matchesAvailability;
+    });
+
+    return result.sort((a, b) => {
+      if (this.sortBy === 'title') {
+        return a.title.localeCompare(b.title);
+      }
+      if (this.sortBy === 'author') {
+        return a.author.localeCompare(b.author);
+      }
+      if (this.sortBy === 'available') {
+        return b.availableCopies - a.availableCopies;
+      }
+      return 0;
+    });
   }
-
-  // SELECTED BOOKS
 
   get selectedCount(): number {
     return this.selectedBookIds.length;
   }
 
   get selectedBooks(): LibraryBook[] {
-    return this.books.filter(book =>
-      this.selectedBookIds.includes(book.id)
-    );
+    return this.books.filter(book => this.selectedBookIds.includes(book.id));
   }
 
-  // REQUESTS
-
   get pendingRequests(): BookRequest[] {
-    return this.requests.filter(
-      request => request.status === 'Pending'
-    );
+    return this.requests.filter(request => request.status === 'Pending');
   }
 
   get activeIssuedBooks(): IssuedBook[] {
-    return this.issuedBooks.filter(
-      book => book.status !== 'Returned'
+    return this.issuedBooks.filter(book =>
+      ['Issued', 'Overdue', 'Return Requested'].includes(book.status)
     );
   }
 
-  get notifications(): string[] {
+  get returnRequests(): IssuedBook[] {
+    return this.issuedBooks.filter(book => book.status === 'Return Requested');
+  }
 
+  get returnedBooks(): IssuedBook[] {
+    return this.history;
+  }
+
+  get notifications(): string[] {
     const messages: string[] = [];
 
     this.requests.forEach(request => {
-
       if (request.status === 'Issued') {
-        messages.push(
-          `${request.bookTitle}: Your book request has been approved.`
-        );
+        messages.push(`${request.bookTitle}: Your request was approved and the book was issued.`);
+      } else if (request.status === 'Rejected') {
+        messages.push(`${request.bookTitle}: Your book request was rejected.`);
       }
-
-      if (request.status === 'Rejected') {
-        messages.push(
-          `${request.bookTitle}: Your book request was rejected.`
-        );
-      }
-
     });
 
     this.issuedBooks.forEach(book => {
-
       if (book.status === 'Return Requested') {
-        messages.push(
-          `${book.bookTitle}: Your return request is waiting for librarian approval.`
-        );
+        messages.push(`${book.bookTitle}: Your return request is waiting for librarian approval.`);
+      } else if (book.status === 'Overdue') {
+        messages.push(`${book.bookTitle}: This book is overdue. Please return it.`);
       }
-
     });
 
     return messages;
   }
 
-  // REFRESH DATA
-
   refreshData(): void {
-
     this.books = this.library.getBooks();
-
-    this.requests =
-      this.library.getStudentRequests(this.mobileNumber);
-
-    this.issuedBooks =
-      this.library.getStudentIssuedBooks(this.mobileNumber);
-
-    this.history =
-      this.library.getStudentHistory(this.mobileNumber);
-
+    this.requests = this.library.getStudentRequests(this.mobileNumber);
+    this.issuedBooks = this.library.getStudentIssuedBooks(this.mobileNumber);
+    this.history = this.library.getStudentHistory(this.mobileNumber);
   }
-
-  // SIDEBAR NAVIGATION
 
   selectPage(page: string): void {
-
     this.activePage = page;
-
     this.message = '';
-    this.searchText = '';
+    this.clearSearch();
     this.selectedBookIds = [];
-
     this.refreshData();
-
   }
 
-  // BOOK SELECTION
+  clearSearch(): void {
+    this.searchText = '';
+    this.selectedCategory = 'All Categories';
+    this.availabilityFilter = 'all';
+    this.sortBy = 'title';
+  }
 
-  toggleBookSelection(
-    book: LibraryBook,
-    checked: boolean
-  ): void {
-
+  toggleBookSelection(book: LibraryBook, checked: boolean): void {
     if (checked && book.availableCopies <= 0) {
-
-      this.showMessage(
-        'This book is currently unavailable.',
-        'error'
-      );
-
+      this.showMessage('This book is currently unavailable.', 'error');
       return;
     }
 
-    if (checked) {
-
-      if (!this.selectedBookIds.includes(book.id)) {
-        this.selectedBookIds.push(book.id);
-      }
-
-    } else {
-
-      this.selectedBookIds =
-        this.selectedBookIds.filter(id => id !== book.id);
-
+    if (checked && !this.selectedBookIds.includes(book.id)) {
+      this.selectedBookIds.push(book.id);
+    } else if (!checked) {
+      this.selectedBookIds = this.selectedBookIds.filter(id => id !== book.id);
     }
-
   }
 
   isBookSelected(bookId: number): boolean {
     return this.selectedBookIds.includes(bookId);
   }
 
-  // SEND BOOK REQUEST
-
   sendSelectedRequests(): void {
+    if (this.sendingRequest) return;
 
-    if (this.selectedBookIds.length === 0) {
-
-      this.showMessage(
-        'Please select at least one book.',
-        'error'
-      );
-
+    if (!this.selectedBookIds.length) {
+      this.showMessage('Please select at least one available book.', 'error');
       return;
     }
 
     let successCount = 0;
-    let failedCount = 0;
+    const errors: string[] = [];
 
-    const selectedIds = [...this.selectedBookIds];
+    this.sendingRequest = true;
 
-    for (const bookId of selectedIds) {
-
+    for (const bookId of [...this.selectedBookIds]) {
       const book = this.books.find(item => item.id === bookId);
 
       if (!book || book.availableCopies <= 0) {
-        failedCount++;
+        errors.push(`${book?.title || 'Selected book'} is unavailable.`);
         continue;
       }
 
-      const result = this.library.requestBook(
-        this.studentName,
-        this.mobileNumber,
-        bookId
-      );
-
-      if (result.success) {
+      try {
+        this.library.requestBook(this.studentName, this.mobileNumber, bookId);
         successCount++;
-      } else {
-        failedCount++;
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : 'Request failed.');
       }
-
     }
 
     this.selectedBookIds = [];
     this.refreshData();
 
-    if (successCount > 0 && failedCount === 0) {
-
-      this.message =
-        `✓ ${successCount} book request(s) sent successfully to the librarian!`;
-
-      this.messageType = 'success';
+    if (successCount > 0 && errors.length === 0) {
+      this.showMessage(
+        `✓ Successfully sent ${successCount} book request(s) to the librarian! Redirecting to face detection in 2 seconds...`,
+        'success'
+      );
 
       this.navigationTimer = setTimeout(() => {
-        this.router.navigate(['/student/login']);
+        this.router.navigate(['/student/face-detection']);
       }, 2000);
-
     } else if (successCount > 0) {
-
+      this.sendingRequest = false;
       this.showMessage(
-        `${successCount} request(s) sent successfully. ${failedCount} request(s) could not be sent.`,
+        `${successCount} request(s) sent. ${errors.join(' ')}`,
         'error'
       );
-
     } else {
-
-      this.showMessage(
-        'Unable to send book request. Please try again.',
-        'error'
-      );
-
+      this.sendingRequest = false;
+      this.showMessage(errors.join(' ') || 'Unable to send book request.', 'error');
     }
-
   }
-
-  // RETURN BOOK
 
   sendReturnRequest(book: IssuedBook): void {
-
-    const success = this.library.requestReturn(book.id);
-
-    this.showMessage(
-      success
-        ? 'Return request sent to librarian successfully.'
-        : 'Unable to submit return request.',
-      success ? 'success' : 'error'
-    );
-
-    this.refreshData();
-
+    try {
+      this.library.requestReturn(book.id);
+      this.refreshData();
+      this.showMessage('Return request sent successfully to the librarian.', 'success');
+    } catch (error) {
+      this.showMessage(
+        error instanceof Error ? error.message : 'Unable to submit return request.',
+        'error'
+      );
+    }
   }
 
-  // PROFILE PHOTO UPLOAD
-
   uploadPhoto(event: Event): void {
-
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
-    if (!file) {
-      return;
-    }
+    if (!file) return;
 
-    const allowedTypes = [
-      'image/jpeg',
-      'image/png',
-      'image/webp'
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-
-      this.showMessage(
-        'Please select JPG, PNG or WEBP image.',
-        'error'
-      );
-
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      this.showMessage('Please select a JPG, PNG or WEBP image.', 'error');
       input.value = '';
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-
-      this.showMessage(
-        'Photo must be smaller than 5MB.',
-        'error'
-      );
-
+      this.showMessage('Photo must be 5 MB or smaller.', 'error');
       input.value = '';
       return;
     }
@@ -414,58 +322,25 @@ export class StudentDashboard implements OnInit, OnDestroy {
     const reader = new FileReader();
 
     reader.onload = () => {
-
       this.photoPreview = reader.result as string;
-
-      localStorage.setItem(
-        'studentProfilePhoto',
-        this.photoPreview
-      );
-
-      this.showMessage(
-        'Student profile photo updated successfully.',
-        'success'
-      );
-
+      localStorage.setItem('studentProfilePhoto', this.photoPreview);
+      this.showMessage('Profile photo updated successfully.', 'success');
     };
 
     reader.onerror = () => {
-
-      this.showMessage(
-        'Unable to read the selected photo.',
-        'error'
-      );
-
+      this.showMessage('Unable to read the selected photo.', 'error');
     };
 
     reader.readAsDataURL(file);
-
   }
 
-  // MESSAGES
-
-  showMessage(
-    message: string,
-    type: 'success' | 'error'
-  ): void {
-
+  showMessage(message: string, type: 'success' | 'error'): void {
     this.message = message;
     this.messageType = type;
-
   }
-
-  // LOGOUT
 
   logout(): void {
-
-    if (this.navigationTimer) {
-      clearTimeout(this.navigationTimer);
-    }
-
-    localStorage.removeItem('studentProfilePhoto');
-
+    if (this.navigationTimer) clearTimeout(this.navigationTimer);
     this.auth.logout();
-
   }
-
 }
