@@ -1,0 +1,134 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  LIBRARIAN
+  STUDENT
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ISSUED
+}
+
+enum IssueStatus {
+  ISSUED
+  RETURN_REQUESTED
+  RETURNED
+  OVERDUE
+}
+
+enum NotificationType {
+  DUE_SOON
+  OVERDUE
+  REQUEST_UPDATE
+  RETURN_UPDATE
+}
+
+
+model Librarian {
+  id           Int      @id @default(autoincrement())
+  fullName     String
+  email        String   @unique
+  password     String
+  mobileNumber String?  @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+
+model Student {
+  id           Int      @id @default(autoincrement())
+  studentName  String
+  mobileNumber String   @unique
+  email        String?  @unique
+  department   String
+  studentClass String
+  rollNumber   String?  @unique
+  photo        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  requests     BookRequest[]
+  issuedBooks  IssuedBook[]
+  notifications Notification[]
+  history      LibraryHistory[]
+}
+
+model Book {
+  id              Int      @id @default(autoincrement())
+  title           String
+  author          String
+  category        String
+  isbn            String   @unique
+  totalCopies     Int
+  availableCopies Int
+  cover           String?
+  description     String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  requests        BookRequest[]
+  issuedBooks     IssuedBook[]
+  history         LibraryHistory[]
+}
+
+model BookRequest {
+  id          Int           @id @default(autoincrement())
+  studentId   Int
+  bookId      Int
+  status      RequestStatus @default(PENDING)
+  requestDate DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  student     Student       @relation(fields: [studentId], references: [id])
+  book        Book          @relation(fields: [bookId], references: [id])
+}
+
+model IssuedBook {
+  id          Int         @id @default(autoincrement())
+  studentId   Int
+  bookId      Int
+  issueDate   DateTime    @default(now())
+  dueDate     DateTime
+  returnDate  DateTime?
+  status      IssueStatus @default(ISSUED)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  student     Student     @relation(fields: [studentId], references: [id])
+  book        Book        @relation(fields: [bookId], references: [id])
+}
+
+model Notification {
+  id        Int              @id @default(autoincrement())
+  studentId Int
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  student   Student          @relation(fields: [studentId], references: [id])
+}
+
+model LibraryHistory {
+  id          Int      @id @default(autoincrement())
+  studentId   Int
+  bookId      Int
+  action      String
+  actionDate  DateTime @default(now())
+  description String?
+
+  student     Student  @relation(fields: [studentId], references: [id])
+  book        Book     @relation(fields: [bookId], references: [id])
+}
