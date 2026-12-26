@@ -1,6 +1,5 @@
 
 import { Component } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -36,10 +35,8 @@ export class LibrarianLogin {
     this.errorMessage = '';
 
     if (!this.username.trim() || !this.password) {
-
       this.errorMessage =
-        'Please enter username and password.';
-
+        'Please enter email/mobile number and password.';
       return;
     }
 
@@ -58,19 +55,15 @@ export class LibrarianLogin {
 
         this.loading = false;
 
-        if (
-          response.role !== 'LIBRARIAN' ||
-          !response.token
-        ) {
+        const role = response.librarian?.role || response.role;
 
+        if (role !== 'LIBRARIAN' || !response.token) {
           this.auth.logout();
-
           this.errorMessage = 'Invalid librarian account.';
           return;
         }
 
         this.router.navigate(['/librarian/dashboard']);
-
       },
 
       error: (err: any) => {
@@ -79,10 +72,8 @@ export class LibrarianLogin {
 
         this.errorMessage =
           err?.error?.message ||
-          'Login failed. Check your credentials.';
-
+          'Login failed. Please check your credentials.';
       }
-
     });
   }
 }

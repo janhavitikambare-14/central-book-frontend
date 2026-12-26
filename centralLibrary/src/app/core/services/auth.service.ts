@@ -1,13 +1,27 @@
 
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
-import { delay, tap } from 'rxjs';
+import { delay, tap, map } from 'rxjs/operators';
+
+import { environment } from '../environments/environment';
 
 export interface AuthResponse {
+  success?: boolean;
+  message?: string;
   token: string;
   role: string;
+  librarian?: LibrarianDetails;
   student?: StudentDetails;
+}
+
+export interface LibrarianDetails {
+  id: number;
+  fullName: string;
+  email: string;
+  mobileNumber: string | null;
+  role: string;
 }
 
 export interface StudentDetails {
@@ -30,24 +44,25 @@ export class AuthService {
   private readonly ROLE_KEY = 'userRole';
   private readonly STUDENT_KEY = 'studentDetails';
 
-  constructor(private router: Router) {}
+  private readonly AUTH_API = `${environment.apiUrl}/auth`;
 
-  // Check login status
+  constructor(
+    private router: Router,
+    private http: HttpClient
+  ) {}
+
   isLoggedIn(): boolean {
     return !!localStorage.getItem(this.TOKEN_KEY);
   }
 
-  // Get token
   getToken(): string | null {
     return localStorage.getItem(this.TOKEN_KEY);
   }
 
-  // Get role
   getRole(): string | null {
     return localStorage.getItem(this.ROLE_KEY);
   }
 
-  // Save session
   setSession(
     token: string,
     role: string,
@@ -67,7 +82,6 @@ export class AuthService {
     }
   }
 
-  // Get student details
   getStudent(): StudentDetails | null {
 
     const data = localStorage.getItem(this.STUDENT_KEY);
@@ -84,40 +98,67 @@ export class AuthService {
     }
   }
 
-  // =====================================
-  // DEMO LIBRARIAN LOGIN
-  // =====================================
+  getLibrarian(): LibrarianDetails | null {
+    const data = localStorage.getItem('librarianDetails');
 
+    if (!data) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(data) as LibrarianDetails;
+    } catch {
+      localStorage.removeItem('librarianDetails');
+      return null;
+    }
+  }
+
+  // REAL LIBRARIAN LOGIN
   librarianLogin(
-    username: string,
+    identifier: string,
     password: string
   ): Observable<AuthResponse> {
 
-    if (!username.trim() || !password.trim()) {
+    if (!identifier.trim() || !password) {
       return throwError(() => ({
         error: {
-          message: 'Please enter username and password.'
+          message: 'Please enter email/mobile number and password.'
         }
       }));
     }
 
-    const response: AuthResponse = {
-      token: 'demo-librarian-token',
-      role: 'LIBRARIAN'
-    };
+    return this.http.post<AuthResponse>(
+      `${this.AUTH_API}/librarian/login`,
+      {
+        identifier: identifier.trim(),
+        password
+      }
+    ).pipe(
+      tap(response => {
 
-    return of(response).pipe(
-      delay(500),
-      tap(result => {
-        this.setSession(result.token, result.role);
+        if (
+          !response.token ||
+          response.role !== 'LIBRARIAN' && response.librarian?.role !== 'LIBRARIAN'
+        ) {
+          throw new Error('Invalid librarian login response.');
+        }
+
+        this.setSession(
+          response.token,
+          'LIBRARIAN'
+        );
+
+        if (response.librarian) {
+          localStorage.setItem(
+            'librarianDetails',
+            JSON.stringify(response.librarian)
+          );
+        }
       })
     );
   }
 
-  // =====================================
-  // DEMO STUDENT FACE LOGIN
-  // =====================================
-
+  // STUDENT FACE LOGIN - EXISTING DEMO FLOW PRESERVED
   recognizeStudent(
     photo: Blob
   ): Observable<AuthResponse> {
@@ -166,15 +207,13 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // LOGOUT
-  // =====================================
-
   logout(): void {
 
     localStorage.removeItem(this.TOKEN_KEY);
     localStorage.removeItem(this.ROLE_KEY);
     localStorage.removeItem(this.STUDENT_KEY);
+    localStorage.removeItem('librarianDetails');
 
     this.router.navigate(['/']);
   }
